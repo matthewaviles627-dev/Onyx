@@ -15,11 +15,11 @@ body{background:radial-gradient(ellipse at 18% 42%,#343434 0%,transparent 38%),r
 .row:last-child{border-bottom:0}.ico{width:22px;text-align:center;font-size:18px;color:#e1ffff}.chev{margin-left:auto;color:rgba(230,230,230,.65);font-size:22px}
 .spacer{flex:1;min-height:70px}.jail{width:100%;height:57px;border-radius:14px;background:rgba(38,38,38,.62);border:1px solid var(--stroke);color:#f0f0f0;font-size:14px;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;gap:10px}
 .jail:disabled{opacity:.8}.status{margin-top:11px;text-align:center;color:var(--muted);font-size:12px;min-height:18px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:22px;z-index:5;backdrop-filter:blur(8px)}.overlay.show{display:flex}
-.sheet{width:min(430px,100%);border-radius:23px;background:linear-gradient(150deg,#292929,#111111);border:1px solid rgba(255,255,255,.17);padding:23px;box-shadow:0 25px 80px rgba(0,0,0,.4)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:22px;z-index:5;backdrop-filter:blur(12px);opacity:0;transition:opacity .35s ease}.overlay.show{display:flex;opacity:1}
+.sheet{width:min(430px,100%);border-radius:23px;background:linear-gradient(150deg,#292929,#111111);border:1px solid rgba(255,255,255,.17);padding:23px;box-shadow:0 25px 80px rgba(0,0,0,.4);transform:translateY(18px) scale(.98);opacity:0;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .35s ease}.overlay.show .sheet{transform:translateY(0) scale(1);opacity:1}
 .sheet h2{font-size:22px;margin:0 0 7px}.sheet p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px}
 .choice{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:white;text-align:left;margin-top:10px}
-.pmicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);font-size:22px;font-weight:800}
+.pmicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);font-size:22px;font-weight:800}.progress-track{height:5px;border-radius:9px;background:#454545;overflow:hidden;margin:18px 0 12px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#aaa,#fff);border-radius:9px;transition:width .5s ease}.logline{font-size:13px;color:#eee;min-height:22px}.logsub{font-size:11px;color:#999;margin-top:5px}.pmchoice{transition:transform .2s ease,border-color .2s ease,background .2s ease}.pmchoice:active{transform:scale(.98)}.mid-picker{max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:max-height .55s ease,opacity .4s ease,transform .45s ease;margin-top:0}.mid-picker.visible{max-height:260px;opacity:1;transform:translateY(0);margin-top:17px}.mid-picker h3{font-size:15px;margin:0 0 8px}.mid-choice{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;margin-top:8px;border:1px solid rgba(255,255,255,.15);border-radius:13px;background:rgba(255,255,255,.07);color:#fff;text-align:left}.mid-choice:active{transform:scale(.98)}.mid-choice .pmicon{width:34px;height:34px;font-size:18px}
 .choice strong{display:block;font-size:15px}.choice small{display:block;color:var(--muted);margin-top:3px}.close{margin-top:15px;background:transparent;color:var(--muted);border:0;padding:10px;width:100%}.toast{font-size:12px;color:#e2e2e2;margin-top:15px;min-height:18px;text-align:center}
 @media(max-height:700px){.top{margin-top:18px}.menu{margin-top:35px}.spacer{min-height:35px}}
 </style></head><body>
@@ -33,18 +33,86 @@ body{background:radial-gradient(ellipse at 18% 42%,#343434 0%,transparent 38%),r
 </div><div class="spacer"></div>
 <button class="jail" id="jailBtn" onclick="simulateJailbreak()"><span>♧</span><span id="jailText">Jailbreak</span></button><div class="status" id="status">ONYX ready</div>
 </div>
+<div class="overlay" id="progress">
+  <div class="sheet">
+    <h2>ONYX</h2>
+    <p>Starting jailbreak animation</p>
+    <div class="logline" id="progressTitle">Preparing…</div>
+    <div class="logsub" id="progressSub">Please wait</div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="mid-picker" id="midPicker">
+      <h3>Which package manager do you want?</h3>
+      <button class="mid-choice" onclick="selectMidManager('Sileo')"><span class="pmicon" style="background:linear-gradient(145deg,#6c4ce6,#a98bff);color:white">S</span><span><strong>Sileo</strong></span></button>
+      <button class="mid-choice" onclick="selectMidManager('Zebra')"><span class="pmicon" style="background:linear-gradient(145deg,#eeeeee,#a9a9a9);color:#222">Z</span><span><strong>Zebra</strong></span></button>
+    </div>
+  </div>
+</div>
 <div class="overlay" id="picker"><div class="sheet"><h2>Choose a package manager</h2><p>Pick which package manager you want ONYX to display as your preference.</p>
-<button class="choice" onclick="chooseManager('Sileo')"><span class="pmicon">◇</span><span><strong>Sileo</strong><small>Package manager preference</small></span></button>
-<button class="choice" onclick="chooseManager('Zebra')"><span class="pmicon">▥</span><span><strong>Zebra</strong><small>Package manager preference</small></span></button>
+<button class="choice" onclick="chooseManager('Sileo')"><span class="pmicon" style="background:linear-gradient(145deg,#6c4ce6,#a98bff);color:white">S</span><span><strong>Sileo</strong><small>Package manager preference</small></span></button>
+<button class="choice" onclick="chooseManager('Zebra')"><span class="pmicon" style="background:linear-gradient(145deg,#eeeeee,#a9a9a9);color:#222">Z</span><span><strong>Zebra</strong><small>Package manager preference</small></span></button>
 <div class="toast" id="pickStatus"></div><button class="close" onclick="closePicker()">Choose later</button></div></div>
 <div class="overlay" id="info"><div class="sheet"><h2 id="infoTitle">Settings</h2><p id="infoText"></p><button class="choice" onclick="closeInfo()"><span class="pmicon">✓</span><span><strong>Done</strong><small>Return to ONYX</small></span></button></div></div>
 <script>
 const picker=document.getElementById('picker'),statusEl=document.getElementById('status');let chosen=localStorage.getItem('onyxPackageManager')||'';
-setTimeout(()=>{if(!chosen)picker.classList.add('show');else statusEl.textContent='Preferred package manager: '+chosen},10000);
+if(chosen)statusEl.textContent='Preferred package manager: '+chosen;
 function chooseManager(name){chosen=name;localStorage.setItem('onyxPackageManager',name);document.getElementById('pickStatus').textContent=name+' selected as your ONYX preference.';statusEl.textContent='Preferred package manager: '+name;setTimeout(()=>picker.classList.remove('show'),900)}
 function closePicker(){picker.classList.remove('show');statusEl.textContent=chosen?'Preferred package manager: '+chosen:'No package manager selected'}
 function openPanel(title,body){document.getElementById('infoTitle').textContent=title;document.getElementById('infoText').textContent=body;document.getElementById('info').classList.add('show')}
 function closeInfo(){document.getElementById('info').classList.remove('show')}
 function simulateAction(label){statusEl.textContent=label+' — simulation only'}
-function simulateJailbreak(){const btn=document.getElementById('jailBtn'),txt=document.getElementById('jailText');btn.disabled=true;let steps=['Preparing ONYX demo…','Checking simulated status…','Finishing preview…'],i=0;txt.textContent=steps[0];statusEl.textContent='Simulation only — no system changes';const tick=()=>{i++;if(i<steps.length){txt.textContent=steps[i];setTimeout(tick,850)}else{txt.textContent='Demo complete';statusEl.textContent='This web clip cannot jailbreak iOS or install packages.';btn.disabled=false;setTimeout(()=>txt.textContent='Jailbreak',1800)}};setTimeout(tick,850)}
+let pendingProgress=null;
+function simulateJailbreak(){
+ const btn=document.getElementById('jailBtn');
+ const progress=document.getElementById('progress');
+ const title=document.getElementById('progressTitle');
+ const sub=document.getElementById('progressSub');
+ const fill=document.getElementById('progressFill');
+ const mid=document.getElementById('midPicker');
+ btn.disabled=true;
+ mid.classList.remove('visible');
+ statusEl.textContent='Jailbreak animation running — visual demo only';
+ progress.classList.add('show');
+ const before=[
+  ['Initializing','Preparing the ONYX demo interface…',12],
+  ['Exploit','Simulated exploit stage…',31]
+ ];
+ const after=[
+  ['Kernel','Simulated kernel stage…',58],
+  ['Patching','Simulated patching stage…',81],
+  ['Finalizing','Finishing the visual demo…',100]
+ ];
+ let i=0;
+ function runBefore(){
+  const s=before[i];title.textContent=s[0];sub.textContent=s[1];fill.style.width=s[2]+'%';i++;
+  if(i<before.length){setTimeout(runBefore,1050)}
+  else{
+   title.textContent='Package Manager';
+   sub.textContent='Choose your preferred package manager to continue';
+   mid.classList.add('visible');
+   statusEl.textContent='Choose Sileo or Zebra in the animation';
+  }
+ }
+ runBefore();
+ pendingProgress=function(){
+  mid.classList.remove('visible');
+  let j=0;
+  function runAfter(){
+   const s=after[j];title.textContent=s[0];sub.textContent=s[1];fill.style.width=s[2]+'%';j++;
+   if(j<after.length){setTimeout(runAfter,1050)}
+   else setTimeout(()=>{
+    progress.classList.remove('show');
+    btn.disabled=false;
+    statusEl.textContent='Demo finished — preferred manager: '+(chosen||'not selected')+'. No device changes were made.';
+    document.getElementById('jailText').textContent='Jailbreak';
+   },700);
+  }
+  runAfter();
+ };
+}
+function selectMidManager(name){
+ chosen=name;
+ localStorage.setItem('onyxPackageManager',name);
+ statusEl.textContent=name+' selected — continuing visual demo';
+ if(pendingProgress){const resume=pendingProgress;pendingProgress=null;setTimeout(resume,500)}
+}
 </script></body></html>
