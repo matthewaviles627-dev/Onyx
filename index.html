@@ -1,121 +1,50 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#050505">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="ONYX">
-  <link rel="apple-touch-icon" href="icon.png">
-  <title>ONYX</title>
-  <style>
-    :root{color-scheme:dark;--bg:#050505;--panel:#111;--panel2:#171717;--line:#292929;--muted:#929292;--silver:#dedede}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f5f5f5;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    button{font:inherit;color:inherit;border:0;cursor:pointer}
-    .app{max-width:520px;min-height:100svh;margin:auto;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}
-    header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 24px}
-    .brand{font-size:23px;letter-spacing:.24em;font-weight:750}.sub{font-size:10px;color:var(--muted);letter-spacing:.18em;margin-top:5px}
-    .pill{border:1px solid #333;border-radius:99px;padding:7px 10px;color:#bdbdbd;font-size:11px}
-    .hero{border:1px solid var(--line);border-radius:25px;padding:22px;background:linear-gradient(145deg,#171717,#090909 65%);margin-bottom:14px}
-    .eyebrow{color:#aaa;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
-    h1{font-size:34px;letter-spacing:-.04em;margin:10px 0 5px} .muted{color:var(--muted);line-height:1.5}
-    .statusrow{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:13px;color:#c9c9c9}
-    .dot{width:8px;height:8px;border-radius:50%;background:#aaa;box-shadow:0 0 12px #aaa}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
-    .tile,.section{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px}
-    .tile .big{font-size:21px;margin:10px 0 4px;font-weight:650}.tile small{color:var(--muted)}
-    .tileicon{font-size:19px;color:#ddd}
-    .section{margin-top:12px}.section h2{font-size:16px;margin:0 0 12px}
-    .item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #242424;gap:12px}
-    .item:first-of-type{border-top:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px}
-    .action{background:#e6e6e6;color:#080808;padding:10px 14px;border-radius:12px;font-weight:650;font-size:12px;white-space:nowrap}
-    .secondary{background:#242424;color:#eee}
-    .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(8,8,8,.94);backdrop-filter:blur(18px);border-top:1px solid #242424;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-    .nav button{background:transparent;color:#858585;padding:8px 2px;border-radius:12px;font-size:11px}.nav button.active{color:#fff;background:#1b1b1b}.nav span{display:block;font-size:17px;margin-bottom:4px}
-    .page{display:none}.page.active{display:block}.notice{border:1px solid #343434;background:#151515;padding:13px;border-radius:14px;color:#bcbcbc;font-size:12px;line-height:1.5;margin-top:13px}
-    .switch{width:42px;height:25px;border-radius:99px;background:#383838;padding:3px;display:inline-flex;align-items:center}.switch i{height:19px;width:19px;background:#eee;border-radius:50%;transition:transform .2s}.switch.on{background:#777}.switch.on i{transform:translateX(17px)}
-    .repo{font-size:11px;color:#aaa;overflow-wrap:anywhere}
-    .hidden{display:none!important}
-  </style>
-</head>
-<body>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080808"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ONYX">
+<link rel="apple-touch-icon" href="icon.png"><title>ONYX</title>
+<style>
+:root{color-scheme:dark;--glass:rgba(38,38,38,.58);--stroke:rgba(220,220,220,.16);--white:#f5ffff;--muted:rgba(235,255,255,.7)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--white)}
+body{background:radial-gradient(ellipse at 18% 42%,#343434 0%,transparent 38%),radial-gradient(ellipse at 82% 20%,#202020 0%,transparent 42%),linear-gradient(145deg,#171717,#080808 55%,#000000);min-height:100svh}
+.app{width:100%;max-width:560px;margin:auto;min-height:100svh;padding:calc(env(safe-area-inset-top) + 38px) 23px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column}
+.top{margin:42px 4px 0}.brand{font-size:37px;font-weight:760;letter-spacing:-1.5px}.version{font-size:12px;color:var(--muted);margin-top:5px}.credit{font-size:11px;color:rgba(220,220,220,.55);margin-top:4px}
+.menu{margin-top:76px;background:var(--glass);border:1px solid var(--stroke);border-radius:17px;padding:8px 21px;backdrop-filter:blur(18px);box-shadow:0 14px 35px rgba(0,0,0,.08)}
+.row{width:100%;display:flex;align-items:center;gap:13px;padding:17px 2px;background:transparent;color:var(--white);text-align:left;border:0;border-bottom:1px solid rgba(255,255,255,.11);font-size:14px}
+.row:last-child{border-bottom:0}.ico{width:22px;text-align:center;font-size:18px;color:#e1ffff}.chev{margin-left:auto;color:rgba(230,230,230,.65);font-size:22px}
+.spacer{flex:1;min-height:70px}.jail{width:100%;height:57px;border-radius:14px;background:rgba(38,38,38,.62);border:1px solid var(--stroke);color:#f0f0f0;font-size:14px;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;gap:10px}
+.jail:disabled{opacity:.8}.status{margin-top:11px;text-align:center;color:var(--muted);font-size:12px;min-height:18px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:22px;z-index:5;backdrop-filter:blur(8px)}.overlay.show{display:flex}
+.sheet{width:min(430px,100%);border-radius:23px;background:linear-gradient(150deg,#292929,#111111);border:1px solid rgba(255,255,255,.17);padding:23px;box-shadow:0 25px 80px rgba(0,0,0,.4)}
+.sheet h2{font-size:22px;margin:0 0 7px}.sheet p{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 18px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;padding:14px;border-radius:15px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:white;text-align:left;margin-top:10px}
+.pmicon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);font-size:22px;font-weight:800}
+.choice strong{display:block;font-size:15px}.choice small{display:block;color:var(--muted);margin-top:3px}.close{margin-top:15px;background:transparent;color:var(--muted);border:0;padding:10px;width:100%}.toast{font-size:12px;color:#e2e2e2;margin-top:15px;min-height:18px;text-align:center}
+@media(max-height:700px){.top{margin-top:18px}.menu{margin-top:35px}.spacer{min-height:35px}}
+</style></head><body>
 <div class="app">
-  <header><div><div class="brand">ONYX</div><div class="sub">SYSTEM UTILITY • DEMO</div></div><div class="pill">v1.0.0</div></header>
-
-  <main>
-    <section class="page active" id="home">
-      <div class="hero">
-        <div class="eyebrow">Device overview</div>
-        <h1>Stay in control.</h1>
-        <div class="muted">A clean dashboard for your device tools.</div>
-        <div class="statusrow"><i class="dot"></i><span id="mainStatus">ONYX demo is running</span></div>
-      </div>
-      <div class="grid">
-        <div class="tile"><div class="tileicon">◇</div><div class="big">DNS</div><small>Configuration guide</small></div>
-        <div class="tile"><div class="tileicon">▦</div><div class="big">Packages</div><small>Manager previews</small></div>
-      </div>
-      <div class="section">
-        <h2>Quick actions</h2>
-        <div class="item"><div><strong>DNS settings</strong><small>Learn about encrypted DNS</small></div><button class="action" onclick="go('dns')">Open</button></div>
-        <div class="item"><div><strong>Package managers</strong><small>Sileo & Zebra-inspired previews</small></div><button class="action" onclick="go('packages')">View</button></div>
-      </div>
-      <div class="notice">Demo only: ONYX does not jailbreak iOS, change system security, or install packages.</div>
-    </section>
-
-    <section class="page" id="packages">
-      <div class="eyebrow">Package center</div><h1>Packages</h1><p class="muted">A visual preview inspired by popular package managers.</p>
-      <div class="section">
-        <div class="item"><div><strong>Sileo</strong><small>Package manager preview</small></div><span class="pill">Preview</span></div>
-        <div class="item"><div><strong>Zebra</strong><small>Alternative package manager preview</small></div><span class="pill">Preview</span></div>
-      </div>
-      <div class="section"><h2>Sources</h2><p class="muted">No repositories are configured in this demo. Real package managers require a compatible, legitimately installed jailbreak environment.</p></div>
-    </section>
-
-    <section class="page" id="dns">
-      <div class="eyebrow">Network settings</div><h1>DNS</h1><p class="muted">DNS translates website names into network addresses. Encrypted DNS can help protect DNS lookups in transit.</p>
-      <div class="section">
-        <h2>DNS profile</h2>
-        <div class="item"><div><strong>Configuration</strong><small id="dnsState">Not configured by ONYX</small></div><span class="pill">Manual</span></div>
-        <div class="item"><div><strong>Encrypted DNS</strong><small>Use a trusted DNS provider</small></div><button class="action secondary" onclick="showDnsInfo()">Info</button></div>
-      </div>
-      <div class="notice" id="dnsInfo">ONYX does not silently install a DNS profile. Only install a configuration profile from a DNS provider you trust, and review its contents first.</div>
-      <div class="section"><h2>iPhone setup</h2><ol class="muted" style="padding-left:20px;line-height:1.8"><li>Get the configuration profile directly from your chosen DNS provider.</li><li>Open Settings and review the downloaded profile.</li><li>Only install it if the provider and settings are familiar and trusted.</li><li>Manage or remove it later in Settings → General → VPN & Device Management.</li></ol></div>
-    </section>
-
-    <section class="page" id="settings">
-      <div class="eyebrow">Preferences</div><h1>Settings</h1>
-      <div class="section">
-        <div class="item"><div><strong>Demo status</strong><small>Show simulation labels</small></div><button class="switch on" id="demoSwitch" aria-label="Toggle demo label" onclick="toggleDemo()"><i></i></button></div>
-        <div class="item"><div><strong>Version</strong><small>ONYX Web Clip</small></div><span class="pill">1.0.0</span></div>
-        <div class="item"><div><strong>About</strong><small>Independent interface concept</small></div><span class="pill">ONYX</span></div>
-      </div>
-      <div class="notice">ONYX is an unofficial concept and is not affiliated with Dopamine, Sileo, Zebra, or Apple.</div>
-    </section>
-  </main>
+<div class="top"><div class="brand">ONYX</div><div class="version">iOS 15.7.1 - 27.3</div><div class="version">Supports iPhone and iPad</div><div class="credit">A Dopamine-inspired visual concept</div></div>
+<div class="menu">
+<button class="row" onclick="openPanel('Settings','ONYX appearance and demo preferences.')"><span class="ico">⚙</span><span>Settings</span><span class="chev">›</span></button>
+<button class="row" onclick="simulateAction('SpringBoard restart preview')"><span class="ico">↻</span><span>Restart SpringBoard</span></button>
+<button class="row" onclick="simulateAction('Userspace reboot preview')"><span class="ico">◉</span><span>Reboot Userspace</span></button>
+<button class="row" onclick="openPanel('Credits','ONYX is an independent web interface concept. It is not Dopamine and is not affiliated with its developers.')"><span class="ico">ⓘ</span><span>Credits</span><span class="chev">›</span></button>
+</div><div class="spacer"></div>
+<button class="jail" id="jailBtn" onclick="simulateJailbreak()"><span>♧</span><span id="jailText">Jailbreak</span></button><div class="status" id="status">ONYX ready</div>
 </div>
-
-<nav class="nav">
-  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
-  <button data-page="packages" onclick="go('packages')"><span>▦</span>Packages</button>
-  <button data-page="dns" onclick="go('dns')"><span>◇</span>DNS</button>
-  <button data-page="settings" onclick="go('settings')"><span>⚙</span>Settings</button>
-</nav>
+<div class="overlay" id="picker"><div class="sheet"><h2>Choose a package manager</h2><p>Pick which package manager you want ONYX to display as your preference.</p>
+<button class="choice" onclick="chooseManager('Sileo')"><span class="pmicon">◇</span><span><strong>Sileo</strong><small>Package manager preference</small></span></button>
+<button class="choice" onclick="chooseManager('Zebra')"><span class="pmicon">▥</span><span><strong>Zebra</strong><small>Package manager preference</small></span></button>
+<div class="toast" id="pickStatus"></div><button class="close" onclick="closePicker()">Choose later</button></div></div>
+<div class="overlay" id="info"><div class="sheet"><h2 id="infoTitle">Settings</h2><p id="infoText"></p><button class="choice" onclick="closeInfo()"><span class="pmicon">✓</span><span><strong>Done</strong><small>Return to ONYX</small></span></button></div></div>
 <script>
-function go(id){
-  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function showDnsInfo(){
-  const el=document.getElementById('dnsInfo');
-  el.textContent='A DNS profile changes how your device looks up domain names. It does not jailbreak iOS or install apps. Review the provider, server address, and profile details before installing.';
-}
-function toggleDemo(){
-  const b=document.getElementById('demoSwitch');
-  b.classList.toggle('on');
-  document.getElementById('mainStatus').textContent=b.classList.contains('on')?'ONYX demo is running':'Demo labels hidden';
-}
-</script>
-</body>
-</html>
+const picker=document.getElementById('picker'),statusEl=document.getElementById('status');let chosen=localStorage.getItem('onyxPackageManager')||'';
+setTimeout(()=>{if(!chosen)picker.classList.add('show');else statusEl.textContent='Preferred package manager: '+chosen},10000);
+function chooseManager(name){chosen=name;localStorage.setItem('onyxPackageManager',name);document.getElementById('pickStatus').textContent=name+' selected as your ONYX preference.';statusEl.textContent='Preferred package manager: '+name;setTimeout(()=>picker.classList.remove('show'),900)}
+function closePicker(){picker.classList.remove('show');statusEl.textContent=chosen?'Preferred package manager: '+chosen:'No package manager selected'}
+function openPanel(title,body){document.getElementById('infoTitle').textContent=title;document.getElementById('infoText').textContent=body;document.getElementById('info').classList.add('show')}
+function closeInfo(){document.getElementById('info').classList.remove('show')}
+function simulateAction(label){statusEl.textContent=label+' — simulation only'}
+function simulateJailbreak(){const btn=document.getElementById('jailBtn'),txt=document.getElementById('jailText');btn.disabled=true;let steps=['Preparing ONYX demo…','Checking simulated status…','Finishing preview…'],i=0;txt.textContent=steps[0];statusEl.textContent='Simulation only — no system changes';const tick=()=>{i++;if(i<steps.length){txt.textContent=steps[i];setTimeout(tick,850)}else{txt.textContent='Demo complete';statusEl.textContent='This web clip cannot jailbreak iOS or install packages.';btn.disabled=false;setTimeout(()=>txt.textContent='Jailbreak',1800)}};setTimeout(tick,850)}
+</script></body></html>
