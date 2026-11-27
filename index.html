@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ONYX">
+  <link rel="apple-touch-icon" href="icon.png">
+  <title>ONYX</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050505;--panel:#111;--panel2:#171717;--line:#292929;--muted:#929292;--silver:#dedede}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:#f5f5f5;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit;color:inherit;border:0;cursor:pointer}
+    .app{max-width:520px;min-height:100svh;margin:auto;padding:env(safe-area-inset-top) 18px calc(88px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 24px}
+    .brand{font-size:23px;letter-spacing:.24em;font-weight:750}.sub{font-size:10px;color:var(--muted);letter-spacing:.18em;margin-top:5px}
+    .pill{border:1px solid #333;border-radius:99px;padding:7px 10px;color:#bdbdbd;font-size:11px}
+    .hero{border:1px solid var(--line);border-radius:25px;padding:22px;background:linear-gradient(145deg,#171717,#090909 65%);margin-bottom:14px}
+    .eyebrow{color:#aaa;font-size:10px;letter-spacing:.2em;text-transform:uppercase}
+    h1{font-size:34px;letter-spacing:-.04em;margin:10px 0 5px} .muted{color:var(--muted);line-height:1.5}
+    .statusrow{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:13px;color:#c9c9c9}
+    .dot{width:8px;height:8px;border-radius:50%;background:#aaa;box-shadow:0 0 12px #aaa}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+    .tile,.section{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:17px}
+    .tile .big{font-size:21px;margin:10px 0 4px;font-weight:650}.tile small{color:var(--muted)}
+    .tileicon{font-size:19px;color:#ddd}
+    .section{margin-top:12px}.section h2{font-size:16px;margin:0 0 12px}
+    .item{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid #242424;gap:12px}
+    .item:first-of-type{border-top:0}.item strong{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px}
+    .action{background:#e6e6e6;color:#080808;padding:10px 14px;border-radius:12px;font-weight:650;font-size:12px;white-space:nowrap}
+    .secondary{background:#242424;color:#eee}
+    .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:rgba(8,8,8,.94);backdrop-filter:blur(18px);border-top:1px solid #242424;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+    .nav button{background:transparent;color:#858585;padding:8px 2px;border-radius:12px;font-size:11px}.nav button.active{color:#fff;background:#1b1b1b}.nav span{display:block;font-size:17px;margin-bottom:4px}
+    .page{display:none}.page.active{display:block}.notice{border:1px solid #343434;background:#151515;padding:13px;border-radius:14px;color:#bcbcbc;font-size:12px;line-height:1.5;margin-top:13px}
+    .switch{width:42px;height:25px;border-radius:99px;background:#383838;padding:3px;display:inline-flex;align-items:center}.switch i{height:19px;width:19px;background:#eee;border-radius:50%;transition:transform .2s}.switch.on{background:#777}.switch.on i{transform:translateX(17px)}
+    .repo{font-size:11px;color:#aaa;overflow-wrap:anywhere}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div><div class="brand">ONYX</div><div class="sub">SYSTEM UTILITY • DEMO</div></div><div class="pill">v1.0.0</div></header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="eyebrow">Device overview</div>
+        <h1>Stay in control.</h1>
+        <div class="muted">A clean dashboard for your device tools.</div>
+        <div class="statusrow"><i class="dot"></i><span id="mainStatus">ONYX demo is running</span></div>
+      </div>
+      <div class="grid">
+        <div class="tile"><div class="tileicon">◇</div><div class="big">DNS</div><small>Configuration guide</small></div>
+        <div class="tile"><div class="tileicon">▦</div><div class="big">Packages</div><small>Manager previews</small></div>
+      </div>
+      <div class="section">
+        <h2>Quick actions</h2>
+        <div class="item"><div><strong>DNS settings</strong><small>Learn about encrypted DNS</small></div><button class="action" onclick="go('dns')">Open</button></div>
+        <div class="item"><div><strong>Package managers</strong><small>Sileo & Zebra-inspired previews</small></div><button class="action" onclick="go('packages')">View</button></div>
+      </div>
+      <div class="notice">Demo only: ONYX does not jailbreak iOS, change system security, or install packages.</div>
+    </section>
+
+    <section class="page" id="packages">
+      <div class="eyebrow">Package center</div><h1>Packages</h1><p class="muted">A visual preview inspired by popular package managers.</p>
+      <div class="section">
+        <div class="item"><div><strong>Sileo</strong><small>Package manager preview</small></div><span class="pill">Preview</span></div>
+        <div class="item"><div><strong>Zebra</strong><small>Alternative package manager preview</small></div><span class="pill">Preview</span></div>
+      </div>
+      <div class="section"><h2>Sources</h2><p class="muted">No repositories are configured in this demo. Real package managers require a compatible, legitimately installed jailbreak environment.</p></div>
+    </section>
+
+    <section class="page" id="dns">
+      <div class="eyebrow">Network settings</div><h1>DNS</h1><p class="muted">DNS translates website names into network addresses. Encrypted DNS can help protect DNS lookups in transit.</p>
+      <div class="section">
+        <h2>DNS profile</h2>
+        <div class="item"><div><strong>Configuration</strong><small id="dnsState">Not configured by ONYX</small></div><span class="pill">Manual</span></div>
+        <div class="item"><div><strong>Encrypted DNS</strong><small>Use a trusted DNS provider</small></div><button class="action secondary" onclick="showDnsInfo()">Info</button></div>
+      </div>
+      <div class="notice" id="dnsInfo">ONYX does not silently install a DNS profile. Only install a configuration profile from a DNS provider you trust, and review its contents first.</div>
+      <div class="section"><h2>iPhone setup</h2><ol class="muted" style="padding-left:20px;line-height:1.8"><li>Get the configuration profile directly from your chosen DNS provider.</li><li>Open Settings and review the downloaded profile.</li><li>Only install it if the provider and settings are familiar and trusted.</li><li>Manage or remove it later in Settings → General → VPN & Device Management.</li></ol></div>
+    </section>
+
+    <section class="page" id="settings">
+      <div class="eyebrow">Preferences</div><h1>Settings</h1>
+      <div class="section">
+        <div class="item"><div><strong>Demo status</strong><small>Show simulation labels</small></div><button class="switch on" id="demoSwitch" aria-label="Toggle demo label" onclick="toggleDemo()"><i></i></button></div>
+        <div class="item"><div><strong>Version</strong><small>ONYX Web Clip</small></div><span class="pill">1.0.0</span></div>
+        <div class="item"><div><strong>About</strong><small>Independent interface concept</small></div><span class="pill">ONYX</span></div>
+      </div>
+      <div class="notice">ONYX is an unofficial concept and is not affiliated with Dopamine, Sileo, Zebra, or Apple.</div>
+    </section>
+  </main>
+</div>
+
+<nav class="nav">
+  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+  <button data-page="packages" onclick="go('packages')"><span>▦</span>Packages</button>
+  <button data-page="dns" onclick="go('dns')"><span>◇</span>DNS</button>
+  <button data-page="settings" onclick="go('settings')"><span>⚙</span>Settings</button>
+</nav>
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDnsInfo(){
+  const el=document.getElementById('dnsInfo');
+  el.textContent='A DNS profile changes how your device looks up domain names. It does not jailbreak iOS or install apps. Review the provider, server address, and profile details before installing.';
+}
+function toggleDemo(){
+  const b=document.getElementById('demoSwitch');
+  b.classList.toggle('on');
+  document.getElementById('mainStatus').textContent=b.classList.contains('on')?'ONYX demo is running':'Demo labels hidden';
+}
+</script>
+</body>
+</html>
